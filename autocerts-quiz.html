@@ -1,0 +1,2374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AutoCerts Classic | Discover Your Perfect Protection</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --color-black: #0a0a0a;
+      --color-charcoal: #1a1a1a;
+      --color-graphite: #2a2a2a;
+      --color-steel: #3a3a3a;
+      --color-silver: #888;
+      --color-cream: #f5f2eb;
+      --color-gold: #c9a54e;
+      --color-gold-light: #d4b86a;
+      --color-burgundy: #722f37;
+      --color-racing-red: #c41e3a;
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font-body: 'DM Sans', -apple-system, sans-serif;
+      --ease-smooth: cubic-bezier(0.25, 0.1, 0.25, 1);
+      --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      height: 100%;
+      overflow: hidden;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--color-black);
+      color: var(--color-cream);
+      line-height: 1.6;
+    }
+
+    .quiz-container {
+      height: 100vh;
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Background texture */
+    .quiz-container::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: 
+        radial-gradient(ellipse 80% 50% at 50% 0%, rgba(201, 165, 78, 0.08) 0%, transparent 50%),
+        url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+      opacity: 0.4;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Header/Progress */
+    .quiz-header {
+      padding: 1rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+      z-index: 10;
+      border-bottom: 1px solid rgba(201, 165, 78, 0.15);
+    }
+
+    .logo {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--color-gold);
+      letter-spacing: 0.02em;
+    }
+
+    .logo span {
+      color: var(--color-cream);
+      font-weight: 400;
+    }
+
+    .progress-wrapper {
+      flex: 1;
+      max-width: 200px;
+      margin: 0 1.5rem;
+    }
+
+    .progress-bar {
+      height: 4px;
+      background: var(--color-graphite);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--color-gold), var(--color-gold-light));
+      border-radius: 2px;
+      transition: width 0.5s var(--ease-smooth);
+      width: 0%;
+    }
+
+    .progress-text {
+      font-size: 0.75rem;
+      color: var(--color-silver);
+      margin-top: 0.35rem;
+      text-align: center;
+    }
+
+    .back-btn {
+      background: none;
+      border: 1px solid var(--color-steel);
+      color: var(--color-silver);
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.3s var(--ease-smooth);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .back-btn.visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .back-btn:hover {
+      border-color: var(--color-gold);
+      color: var(--color-gold);
+    }
+
+    /* Main Content */
+    .quiz-content {
+      flex: 1;
+      overflow-y: auto;
+      overflow-x: hidden;
+      position: relative;
+      z-index: 5;
+    }
+
+    .quiz-page {
+      min-height: 100%;
+      padding: 1.25rem 1.25rem 2rem;
+      display: none;
+      flex-direction: column;
+      animation: fadeSlideIn 0.5s var(--ease-smooth) forwards;
+    }
+
+    .quiz-page.active {
+      display: flex;
+    }
+
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .page-header {
+      text-align: center;
+      margin-bottom: 1.25rem;
+    }
+
+    .page-title {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--color-cream);
+      margin-bottom: 0.35rem;
+      line-height: 1.2;
+    }
+
+    .page-subtitle {
+      font-size: 0.9rem;
+      color: var(--color-silver);
+      max-width: 320px;
+      margin: 0 auto;
+    }
+
+    /* Option Cards */
+    .options-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      max-width: 480px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .option-card {
+      background: var(--color-charcoal);
+      border: 2px solid var(--color-graphite);
+      border-radius: 12px;
+      padding: 1rem 1.25rem;
+      cursor: pointer;
+      transition: all 0.3s var(--ease-smooth);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .option-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(201, 165, 78, 0.1), transparent);
+      opacity: 0;
+      transition: opacity 0.3s var(--ease-smooth);
+    }
+
+    .option-card:hover {
+      border-color: var(--color-steel);
+      transform: translateY(-2px);
+    }
+
+    .option-card:hover::before {
+      opacity: 1;
+    }
+
+    .option-card.selected {
+      border-color: var(--color-gold);
+      background: rgba(201, 165, 78, 0.08);
+    }
+
+    .option-card.selected::before {
+      opacity: 1;
+    }
+
+    .option-content {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .option-radio {
+      width: 22px;
+      height: 22px;
+      border: 2px solid var(--color-steel);
+      border-radius: 50%;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s var(--ease-smooth);
+    }
+
+    .option-card.selected .option-radio {
+      border-color: var(--color-gold);
+      background: var(--color-gold);
+    }
+
+    .option-radio::after {
+      content: '✓';
+      color: var(--color-black);
+      font-size: 0.75rem;
+      font-weight: 700;
+      opacity: 0;
+      transform: scale(0);
+      transition: all 0.3s var(--ease-bounce);
+    }
+
+    .option-card.selected .option-radio::after {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .option-text {
+      flex: 1;
+    }
+
+    .option-label {
+      font-weight: 500;
+      color: var(--color-cream);
+      font-size: 1rem;
+      margin-bottom: 0.15rem;
+    }
+
+    .option-desc {
+      font-size: 0.8rem;
+      color: var(--color-silver);
+    }
+
+    .option-icon {
+      font-size: 1.5rem;
+      flex-shrink: 0;
+    }
+
+    /* Slider/Scale Styles */
+    .scale-container {
+      max-width: 480px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .scale-header {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+      font-size: 0.8rem;
+      color: var(--color-silver);
+    }
+
+    .scale-options {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .scale-option {
+      flex: 1;
+      aspect-ratio: 1;
+      background: var(--color-charcoal);
+      border: 2px solid var(--color-graphite);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--color-silver);
+      cursor: pointer;
+      transition: all 0.3s var(--ease-smooth);
+    }
+
+    .scale-option:hover {
+      border-color: var(--color-steel);
+      transform: translateY(-2px);
+    }
+
+    .scale-option.selected {
+      border-color: var(--color-gold);
+      background: var(--color-gold);
+      color: var(--color-black);
+    }
+
+    .scale-description {
+      text-align: center;
+      padding: 1rem;
+      background: var(--color-charcoal);
+      border-radius: 10px;
+      min-height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .scale-description p {
+      font-size: 0.9rem;
+      color: var(--color-cream);
+    }
+
+    /* Continue Button */
+    .continue-wrapper {
+      padding: 1.5rem;
+      position: relative;
+      z-index: 10;
+      background: linear-gradient(to top, var(--color-black), transparent);
+    }
+
+    .continue-btn {
+      width: 100%;
+      max-width: 480px;
+      margin: 0 auto;
+      display: block;
+      padding: 1rem 2rem;
+      background: linear-gradient(135deg, var(--color-gold), var(--color-gold-light));
+      border: none;
+      border-radius: 12px;
+      color: var(--color-black);
+      font-family: var(--font-body);
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s var(--ease-smooth);
+      opacity: 0.4;
+      pointer-events: none;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .continue-btn.enabled {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .continue-btn.enabled:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(201, 165, 78, 0.3);
+    }
+
+    .continue-btn::after {
+      content: '→';
+      margin-left: 0.5rem;
+      transition: transform 0.3s var(--ease-smooth);
+    }
+
+    .continue-btn:hover::after {
+      transform: translateX(4px);
+    }
+
+    /* Results Page */
+    .results-page {
+      text-align: center;
+      padding: 2rem 1.5rem 4rem;
+    }
+
+    .results-badge {
+      display: inline-block;
+      padding: 0.5rem 1rem;
+      background: linear-gradient(135deg, rgba(201, 165, 78, 0.2), rgba(201, 165, 78, 0.1));
+      border: 1px solid var(--color-gold);
+      border-radius: 50px;
+      font-size: 0.8rem;
+      color: var(--color-gold);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 1.5rem;
+    }
+
+    .results-title {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--color-cream);
+      margin-bottom: 0.75rem;
+      line-height: 1.2;
+    }
+
+    .results-profile {
+      font-size: 1.1rem;
+      color: var(--color-gold-light);
+      margin-bottom: 2rem;
+      font-weight: 500;
+    }
+
+    .results-description {
+      font-size: 1rem;
+      color: var(--color-silver);
+      max-width: 500px;
+      margin: 0 auto 2.5rem;
+      line-height: 1.7;
+    }
+
+    .benefits-grid {
+      display: grid;
+      gap: 1rem;
+      max-width: 500px;
+      margin: 0 auto 2.5rem;
+    }
+
+    .benefit-card {
+      background: var(--color-charcoal);
+      border: 1px solid var(--color-graphite);
+      border-radius: 12px;
+      padding: 1.25rem;
+      text-align: left;
+    }
+
+    .benefit-text h4 {
+      font-size: 0.95rem;
+      color: var(--color-cream);
+      margin-bottom: 0.25rem;
+    }
+
+    .benefit-text p {
+      font-size: 0.85rem;
+      color: var(--color-silver);
+    }
+
+    .cta-section {
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    .cta-btn {
+      display: block;
+      width: 100%;
+      padding: 1.25rem 2rem;
+      background: linear-gradient(135deg, var(--color-racing-red), var(--color-burgundy));
+      border: none;
+      border-radius: 12px;
+      color: var(--color-cream);
+      font-family: var(--font-body);
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s var(--ease-smooth);
+      margin-bottom: 1rem;
+      text-decoration: none;
+      text-align: center;
+    }
+
+    .cta-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 15px 40px rgba(196, 30, 58, 0.4);
+    }
+
+    .cta-subtext {
+      font-size: 0.85rem;
+      color: var(--color-silver);
+    }
+
+    .cta-guarantee {
+      font-size: 0.8rem;
+      color: var(--color-silver);
+      margin-top: 0.5rem;
+    }
+
+    /* Value Proposition Section */
+    .value-prop-section {
+      max-width: 500px;
+      margin: 0 auto 2rem;
+    }
+
+    .value-prop-card {
+      background: linear-gradient(135deg, rgba(201, 165, 78, 0.12), rgba(201, 165, 78, 0.04));
+      border: 1px solid rgba(201, 165, 78, 0.4);
+      border-radius: 16px;
+      padding: 1.75rem;
+      text-align: center;
+    }
+
+    .value-prop-question {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: var(--color-gold);
+      margin-bottom: 1rem;
+      line-height: 1.3;
+      font-style: italic;
+    }
+
+    .value-prop-answer {
+      font-size: 0.95rem;
+      color: var(--color-cream);
+      line-height: 1.7;
+    }
+
+    /* Program Summary */
+    .program-summary {
+      max-width: 500px;
+      margin: 0 auto 2rem;
+      text-align: left;
+    }
+
+    .summary-title {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      color: var(--color-cream);
+      margin-bottom: 1rem;
+      text-align: center;
+    }
+
+    .summary-points {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.6rem 1.5rem;
+    }
+
+    .summary-point {
+      font-size: 0.85rem;
+      color: var(--color-silver);
+      padding-left: 0.75rem;
+      border-left: 2px solid var(--color-gold);
+    }
+
+    @media (max-width: 480px) {
+      .summary-points {
+        grid-template-columns: 1fr;
+      }
+      
+      .value-prop-question {
+        font-size: 1.25rem;
+      }
+    }
+
+    /* Offer Banner */
+    .offer-banner {
+      background: linear-gradient(135deg, rgba(201, 165, 78, 0.15), rgba(201, 165, 78, 0.05));
+      border: 1px solid var(--color-gold);
+      border-radius: 16px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      text-align: left;
+    }
+
+    .offer-badge {
+      display: inline-block;
+      background: var(--color-gold);
+      color: var(--color-black);
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 0.3rem 0.75rem;
+      border-radius: 50px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.75rem;
+    }
+
+    .offer-title {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      color: var(--color-cream);
+      margin-bottom: 0.5rem;
+      line-height: 1.25;
+    }
+
+    .offer-desc {
+      font-size: 0.9rem;
+      color: var(--color-silver);
+      margin-bottom: 1rem;
+      line-height: 1.6;
+    }
+
+    .offer-steps {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .offer-steps li {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.85rem;
+      color: var(--color-cream);
+    }
+
+    .step-num {
+      width: 24px;
+      height: 24px;
+      background: var(--color-graphite);
+      border: 1px solid var(--color-steel);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--color-gold);
+      flex-shrink: 0;
+    }
+
+    /* Registration Form */
+    .registration-form {
+      text-align: left;
+    }
+
+    .form-group {
+      margin-bottom: 0.75rem;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .form-row .form-group {
+      margin-bottom: 0;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 0.9rem 1rem;
+      background: var(--color-charcoal);
+      border: 2px solid var(--color-graphite);
+      border-radius: 10px;
+      color: var(--color-cream);
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      transition: all 0.3s var(--ease-smooth);
+    }
+
+    .form-input:focus {
+      outline: none;
+      border-color: var(--color-gold);
+      background: var(--color-black);
+    }
+
+    .form-input::placeholder {
+      color: var(--color-silver);
+    }
+
+    .form-input.error {
+      border-color: var(--color-racing-red);
+    }
+
+    .spots-remaining {
+      color: var(--color-gold);
+    }
+
+    /* Registration Success */
+    .registration-success {
+      text-align: center;
+      padding: 2rem;
+      background: var(--color-charcoal);
+      border-radius: 16px;
+      border: 1px solid var(--color-steel);
+    }
+
+    .success-icon {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+    }
+
+    .success-title {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      color: var(--color-cream);
+      margin-bottom: 0.75rem;
+    }
+
+    .success-message {
+      font-size: 0.95rem;
+      color: var(--color-silver);
+      margin-bottom: 1rem;
+      line-height: 1.6;
+    }
+
+    .success-note {
+      font-size: 0.85rem;
+      color: var(--color-silver);
+    }
+
+    .success-note a {
+      color: var(--color-gold);
+      text-decoration: none;
+    }
+
+    .success-note a:hover {
+      text-decoration: underline;
+    }
+
+    /* Intro Page */
+    .intro-page {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 3rem 1.5rem;
+    }
+
+    .intro-logo {
+      font-family: var(--font-display);
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--color-gold);
+      margin-bottom: 0.5rem;
+    }
+
+    .intro-logo span {
+      color: var(--color-cream);
+    }
+
+    .intro-tagline {
+      font-size: 1rem;
+      color: var(--color-silver);
+      margin-bottom: 3rem;
+    }
+
+    .intro-title {
+      font-family: var(--font-display);
+      font-size: 2.25rem;
+      font-weight: 600;
+      color: var(--color-cream);
+      margin-bottom: 1rem;
+      line-height: 1.15;
+    }
+
+    .intro-subtitle {
+      font-size: 1.1rem;
+      color: var(--color-silver);
+      max-width: 360px;
+      margin-bottom: 3rem;
+    }
+
+    .intro-features {
+      display: flex;
+      gap: 2rem;
+      margin-bottom: 3rem;
+    }
+
+    .intro-feature {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .intro-feature-icon {
+      width: 48px;
+      height: 48px;
+      background: var(--color-charcoal);
+      border: 1px solid var(--color-steel);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+    }
+
+    .intro-feature span {
+      font-size: 0.8rem;
+      color: var(--color-silver);
+    }
+
+    .start-btn {
+      padding: 1.25rem 3rem;
+      background: linear-gradient(135deg, var(--color-gold), var(--color-gold-light));
+      border: none;
+      border-radius: 12px;
+      color: var(--color-black);
+      font-family: var(--font-body);
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s var(--ease-smooth);
+    }
+
+    .start-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 40px rgba(201, 165, 78, 0.35);
+    }
+
+    .intro-time {
+      margin-top: 1rem;
+      font-size: 0.85rem;
+      color: var(--color-silver);
+    }
+
+    /* Text Input for "Other" */
+    .text-input-wrapper {
+      margin-top: 0.75rem;
+      display: none;
+    }
+
+    .text-input-wrapper.visible {
+      display: block;
+    }
+
+    .text-input {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      background: var(--color-charcoal);
+      border: 2px solid var(--color-steel);
+      border-radius: 8px;
+      color: var(--color-cream);
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      transition: border-color 0.3s var(--ease-smooth);
+    }
+
+    .text-input:focus {
+      outline: none;
+      border-color: var(--color-gold);
+    }
+
+    .text-input::placeholder {
+      color: var(--color-silver);
+    }
+
+    /* Question Blocks for multi-question pages */
+    .question-block {
+      max-width: 480px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .question-label {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      color: var(--color-cream);
+      margin-bottom: 0.35rem;
+      text-align: center;
+    }
+
+    .question-sublabel {
+      font-size: 0.85rem;
+      color: var(--color-silver);
+      text-align: center;
+      margin-bottom: 1rem;
+    }
+
+    /* Multi-select indicator */
+    .multi-select-hint {
+      font-size: 0.8rem;
+      color: var(--color-gold);
+      text-align: center;
+      margin-bottom: 1rem;
+      opacity: 0.8;
+    }
+
+    /* Yes/No Quick Questions */
+    .yes-no-questions {
+      max-width: 480px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .yes-no-question {
+      background: var(--color-charcoal);
+      border: 1px solid var(--color-graphite);
+      border-radius: 10px;
+      padding: 0.75rem 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      transition: all 0.3s var(--ease-smooth);
+    }
+
+    .yes-no-question.answered {
+      border-color: var(--color-steel);
+      background: rgba(201, 165, 78, 0.03);
+    }
+
+    .yes-no-text {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 0.1rem;
+    }
+
+    .yes-no-label {
+      font-size: 0.85rem;
+      color: var(--color-cream);
+      line-height: 1.3;
+    }
+
+    .yes-no-hint {
+      font-size: 0.7rem;
+      color: var(--color-silver);
+    }
+
+    .yes-no-buttons {
+      display: flex;
+      gap: 0.4rem;
+      flex-shrink: 0;
+    }
+
+    .yes-no-btn {
+      padding: 0.4rem 0.75rem;
+      background: var(--color-graphite);
+      border: 2px solid var(--color-steel);
+      border-radius: 6px;
+      color: var(--color-silver);
+      font-family: var(--font-body);
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.3s var(--ease-smooth);
+      min-width: 50px;
+    }
+
+    .yes-no-btn:hover {
+      border-color: var(--color-gold);
+      color: var(--color-cream);
+    }
+
+    .yes-no-btn.selected {
+      background: var(--color-gold);
+      border-color: var(--color-gold);
+      color: var(--color-black);
+    }
+
+    .yes-no-btn.selected-no {
+      background: var(--color-steel);
+      border-color: var(--color-steel);
+      color: var(--color-cream);
+    }
+
+    @media (max-width: 480px) {
+      .yes-no-question {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+        padding: 0.6rem 0.85rem;
+      }
+      
+      .yes-no-buttons {
+        width: 100%;
+      }
+      
+      .yes-no-btn {
+        flex: 1;
+      }
+      
+      .yes-no-label {
+        font-size: 0.8rem;
+      }
+    }
+
+    /* Desktop Styles */
+    @media (min-width: 768px) {
+      .quiz-header {
+        padding: 1.25rem 3rem;
+      }
+
+      .progress-wrapper {
+        max-width: 300px;
+      }
+
+      .quiz-page {
+        padding: 3rem 2rem 4rem;
+        justify-content: center;
+      }
+
+      .page-title {
+        font-size: 2.25rem;
+      }
+
+      .options-grid {
+        gap: 1rem;
+      }
+
+      .option-card {
+        padding: 1.25rem 1.5rem;
+      }
+
+      .intro-title {
+        font-size: 3rem;
+      }
+
+      .intro-features {
+        gap: 3rem;
+      }
+
+      .results-title {
+        font-size: 2.5rem;
+      }
+
+      .benefits-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="quiz-container">
+    <header class="quiz-header" id="header">
+      <button class="back-btn" id="backBtn" onclick="goBack()">← Back</button>
+      <div class="progress-wrapper">
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div class="progress-text" id="progressText">Step 1 of 7</div>
+      </div>
+      <div class="logo">Auto<span>Certs</span></div>
+    </header>
+
+    <main class="quiz-content" id="quizContent">
+      <!-- Section 1: Ownership Status -->
+      <div class="quiz-page active" id="page-1">
+        <div class="page-header">
+          <h2 class="page-title">Tell Us About Your Classic Car Journey</h2>
+          <p class="page-subtitle">Select the option that best describes you right now.</p>
+        </div>
+        <div class="options-grid" data-question="ownership">
+          <div class="option-card" data-value="own">
+            <div class="option-content">
+              <div class="option-radio"></div>
+              <div class="option-text">
+                <div class="option-label">I currently own a classic car</div>
+                <div class="option-desc">Already have your dream ride in the garage</div>
+              </div>
+              
+            </div>
+          </div>
+          <div class="option-card" data-value="shopping">
+            <div class="option-content">
+              <div class="option-radio"></div>
+              <div class="option-text">
+                <div class="option-label">I'm shopping for a classic car</div>
+                <div class="option-desc">Looking for the perfect addition</div>
+              </div>
+              
+            </div>
+          </div>
+          <div class="option-card" data-value="selling">
+            <div class="option-content">
+              <div class="option-radio"></div>
+              <div class="option-text">
+                <div class="option-label">I'm selling a classic car</div>
+                <div class="option-desc">Ready to find a new home for your classic</div>
+              </div>
+              
+            </div>
+          </div>
+          <div class="option-card" data-value="restoring">
+            <div class="option-content">
+              <div class="option-radio"></div>
+              <div class="option-text">
+                <div class="option-label">I'm restoring or modifying</div>
+                <div class="option-desc">Bringing a classic back to life</div>
+              </div>
+              
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 1B: Follow-up for Buyers -->
+      <div class="quiz-page" id="page-1b-buying">
+        <div class="page-header">
+          
+          <h2 class="page-title">Tell Us About Your Search</h2>
+          <p class="page-subtitle">Help us understand your buying timeline and needs.</p>
+        </div>
+        
+        <div class="question-block">
+          <h3 class="question-label">How soon do you expect to buy?</h3>
+          <div class="options-grid" data-question="buyTimeline">
+            <div class="option-card" data-value="immediately">
+              <div class="option-content">
+                <div class="option-radio"></div>
+                <div class="option-text">
+                  <div class="option-label">Ready to Buy Now</div>
+                  <div class="option-desc">Found one or actively negotiating</div>
+                </div>
+                
+              </div>
+            </div>
+            <div class="option-card" data-value="1-3months">
+              <div class="option-content">
+                <div class="option-radio"></div>
+                <div class="option-text">
+                  <div class="option-label">Within 1-3 Months</div>
+                  <div class="option-desc">Actively searching, getting close</div>
+                </div>
+                
+              </div>
+            </div>
+            <div class="option-card" data-value="3-6months">
+              <div class="option-content">
+                <div class="option-radio"></div>
+                <div class="option-text">
+                  <div class="option-label">3-6 Months Out</div>
+                  <div class="option-desc">Doing research, building funds</div>
+                </div>
+                
+              </div>
+            </div>
+            <div class="option-card" data-value="justlooking">
+              <div class="option-content">
+                <div class="option-radio"></div>
+                <div class="option-text">
+                  <div class="option-label">Just Browsing</div>
+                  <div class="option-desc">Dreaming and researching for now</div>
+                </div>
+                
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="question-block" style="margin-top: 2rem;">
+          <h3 class="question-label">Would you have a car inspected before buying?</h3>
+          <p class="question-sublabel">To verify it matches the advertisement and has no hidden issues</p>
+          <div class="options-grid" data-question="prePurchaseInspection">
+            <div class="option-card" data-value="definitely">
+              <div class="option-content">
+                <div class="option-radio"></div>
+                <div class="option-text">
+                  <div class="option-label">Absolutely, It's Essential</div>
+                  <div class="option-desc">Won't buy without a professional inspection</div>
+                </div>
+                
+              </div>
+            </div>
+            <div class="option-card" data-value="probably">
+              <div class="option-content">
+                <div class="option-radio"></div>
+                <div class="option-text">
+                  <div class="option-label">Probably, For the Right Car</div>
+                  <div class="option-desc">Depends on price and seller reputation</div>
+                </div>
+                
+              </div>
+            </div>
+            <div class="option-card" data-value="myself">
+              <div class="option-content">
+                <div class="option-radio"></div>
+                <div class="option-text">
+                  <div class="option-label">I'd Inspect It Myself</div>
+                  <div class="option-desc">Confident in my own mechanical knowledge</div>
+                </div>
+                
+              </div>
+            </div>
+            <div class="option-card" data-value="unsure">
+              <div class="option-content">
+                <div class="option-radio"></div>
+                <div class="option-text">
+                  <div class="option-label">Hadn't Thought About It</div>
+                  <div class="option-desc">Interested to learn more about this</div>
+                </div>
+                
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 1B: Follow-up for Sellers -->
+      <div class="quiz-page" id="page-1b-selling">
+        <div class="page-header">
+          
+          <h2 class="page-title">Tell Us About Your Sale</h2>
+          <p class="page-subtitle">Help us understand your selling timeline and goals.</p>
+        </div>
+        
+        <div class="question-block">
+          <h3 class="question-label">How soon do you expect to sell?</h3>
+          <div class="options-grid" data-question="sellTimeline">
+            <div class="option-card" data-value="immediately">
+              <div class="option-content">
+                <div class="option-radio"></div>
+                <div class="option-text">
+                  <div class="option-label">Listed & Ready Now</div>
+                  <div class="option-desc">Actively trying to sell</div>
+                </div>
+                
+              </div>
+            </div>
+            <div class="option-card" data-value="1-3months">
+              <div class="option-content">
+                <div class="option-radio"></div>
+                <div class="option-text">
+                  <div class="option-label">Within 1-3 Months</div>
+                  <div class="option-desc">Preparing to list soon</div>
+                </div>
+                
+              </div>
+            </div>
+            <div class="option-card" data-value="3-6months">
+              <div class="option-content">
+                <div class="option-radio"></div>
+                <div class="option-text">
+                  <div class="option-label">3-6 Months Out</div>
+                  <div class="option-desc">Getting it ready, not rushing</div>
+                </div>
+                
+              </div>
+            </div>
+            <div class="option-card" data-value="considering">
+              <div class="option-content">
+                <div class="option-radio"></div>
+                <div class="option-text">
+                  <div class="option-label">Just Considering It</div>
+                  <div class="option-desc">Testing the waters, right price might convince me</div>
+                </div>
+                
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="question-block" style="margin-top: 2rem;">
+          <h3 class="question-label">Would a certified inspection help your sale?</h3>
+          <p class="question-sublabel">Buyers trust verified condition reports—it can increase value and speed up sales</p>
+          <div class="options-grid" data-question="sellerInspection">
+            <div class="option-card" data-value="definitely">
+              <div class="option-content">
+                <div class="option-radio"></div>
+                <div class="option-text">
+                  <div class="option-label">Yes, Great Idea</div>
+                  <div class="option-desc">Would help justify my asking price</div>
+                </div>
+                
+              </div>
+            </div>
+            <div class="option-card" data-value="interested">
+              <div class="option-content">
+                <div class="option-radio"></div>
+                <div class="option-text">
+                  <div class="option-label">Interested to Learn More</div>
+                  <div class="option-desc">Curious how it works and what it costs</div>
+                </div>
+                
+              </div>
+            </div>
+            <div class="option-card" data-value="not-needed">
+              <div class="option-content">
+                <div class="option-radio"></div>
+                <div class="option-text">
+                  <div class="option-label">My Car Speaks for Itself</div>
+                  <div class="option-desc">It's in great shape, buyers will see that</div>
+                </div>
+                
+              </div>
+            </div>
+            <div class="option-card" data-value="worried">
+              <div class="option-content">
+                <div class="option-radio"></div>
+                <div class="option-text">
+                  <div class="option-label">Worried What They'd Find</div>
+                  <div class="option-desc">Might reveal issues I'd rather address first</div>
+                </div>
+                
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 2: Era Interest -->
+      <div class="quiz-page" id="page-2">
+        <div class="page-header">
+          
+          <h2 class="page-title">Which Era Captures Your Passion?</h2>
+          <p class="page-subtitle">Choose the time period you're most interested in for classic cars.</p>
+        </div>
+        <div class="options-grid" data-question="era">
+          <div class="option-card" data-value="pre-1950">
+            <div class="option-content">
+              <div class="option-radio"></div>
+              <div class="option-text">
+                <div class="option-label">Pre-1950s</div>
+                <div class="option-desc">Vintage models like Ford Model T, Duesenberg</div>
+              </div>
+              
+            </div>
+          </div>
+          <div class="option-card" data-value="1950s-1960s">
+            <div class="option-content">
+              <div class="option-radio"></div>
+              <div class="option-text">
+                <div class="option-label">1950s–1960s</div>
+                <div class="option-desc">Chevy Corvette, Ford Mustang, Muscle Era</div>
+              </div>
+              
+            </div>
+          </div>
+          <div class="option-card" data-value="1970s-1980s">
+            <div class="option-content">
+              <div class="option-radio"></div>
+              <div class="option-text">
+                <div class="option-label">1970s–1980s</div>
+                <div class="option-desc">Porsche 911, Ferrari Testarossa, Icons</div>
+              </div>
+              
+            </div>
+          </div>
+          <div class="option-card" data-value="1990s-2000s">
+            <div class="option-content">
+              <div class="option-radio"></div>
+              <div class="option-text">
+                <div class="option-label">1990s–2000s</div>
+                <div class="option-desc">Toyota Supra, BMW M3, Modern Classics</div>
+              </div>
+              
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 3: Reliability Importance -->
+      <div class="quiz-page" id="page-3">
+        <div class="page-header">
+          
+          <h2 class="page-title">How Important Is Reliability to You?</h2>
+          <p class="page-subtitle">When you turn the key, how much does it matter that it starts?</p>
+        </div>
+        <div class="options-grid" data-question="reliability">
+          <div class="option-card" data-value="critical">
+            <div class="option-content">
+              <div class="option-radio"></div>
+              <div class="option-text">
+                <div class="option-label">Absolutely Critical</div>
+                <div class="option-desc">I need to know it'll start every single time</div>
+              </div>
+              
+            </div>
+          </div>
+          <div class="option-card" data-value="important">
+            <div class="option-content">
+              <div class="option-radio"></div>
+              <div class="option-text">
+                <div class="option-label">Very Important</div>
+                <div class="option-desc">Reliability matters, but I accept occasional quirks</div>
+              </div>
+              
+            </div>
+          </div>
+          <div class="option-card" data-value="flexible">
+            <div class="option-content">
+              <div class="option-radio"></div>
+              <div class="option-text">
+                <div class="option-label">I'm Flexible</div>
+                <div class="option-desc">Part of the charm—I can handle some unpredictability</div>
+              </div>
+              
+            </div>
+          </div>
+          <div class="option-card" data-value="project">
+            <div class="option-content">
+              <div class="option-radio"></div>
+              <div class="option-text">
+                <div class="option-label">It's a Project Car</div>
+                <div class="option-desc">Not expecting reliability yet—still sorting it out</div>
+              </div>
+              
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 3B: Coverage Preferences (Yes/No Quick Questions) -->
+      <div class="quiz-page" id="page-3b">
+        <div class="page-header">
+          
+          <h2 class="page-title">What Matters When Things Go Wrong?</h2>
+          <p class="page-subtitle">Quick yes or no—help us understand what coverage features matter most to you.</p>
+        </div>
+        
+        <div class="yes-no-questions">
+          <div class="yes-no-question" data-question="chooseMechanic">
+            <div class="yes-no-text">
+              <span class="yes-no-label">If your car breaks down, do you want to choose your own mechanic?</span>
+            </div>
+            <div class="yes-no-buttons">
+              <button class="yes-no-btn" data-value="yes">Yes</button>
+              <button class="yes-no-btn" data-value="no">No</button>
+            </div>
+          </div>
+
+          <div class="yes-no-question" data-question="nationwideCoverage">
+            <div class="yes-no-text">
+              <span class="yes-no-label">Is nationwide coverage important to you?</span>
+              <span class="yes-no-hint">Break down anywhere, get help anywhere</span>
+            </div>
+            <div class="yes-no-buttons">
+              <button class="yes-no-btn" data-value="yes">Yes</button>
+              <button class="yes-no-btn" data-value="no">No</button>
+            </div>
+          </div>
+
+          <div class="yes-no-question" data-question="roadsideAssistance">
+            <div class="yes-no-text">
+              <span class="yes-no-label">How important is 24/7 roadside assistance?</span>
+              <span class="yes-no-hint">Towing, flat tires, dead battery, out of gas</span>
+            </div>
+            <div class="yes-no-buttons">
+              <button class="yes-no-btn" data-value="essential">Essential</button>
+              <button class="yes-no-btn" data-value="nice">Nice to Have</button>
+            </div>
+          </div>
+
+          <div class="yes-no-question" data-question="rideHome">
+            <div class="yes-no-text">
+              <span class="yes-no-label">If you broke down far from home, would a free ride to your destination matter?</span>
+              <span class="yes-no-hint">Rideshare or rental covered while your car is repaired</span>
+            </div>
+            <div class="yes-no-buttons">
+              <button class="yes-no-btn" data-value="yes">Yes</button>
+              <button class="yes-no-btn" data-value="no">No</button>
+            </div>
+          </div>
+
+          <div class="yes-no-question" data-question="virtualMechanic">
+            <div class="yes-no-text">
+              <span class="yes-no-label">Would you value having a virtual mechanic on call?</span>
+              <span class="yes-no-hint">Diagnose issues by phone, potentially avoid costly repairs</span>
+            </div>
+            <div class="yes-no-buttons">
+              <button class="yes-no-btn" data-value="yes">Yes</button>
+              <button class="yes-no-btn" data-value="no">No</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 4: Parts Preference -->
+      <div class="quiz-page" id="page-4">
+        <div class="page-header">
+          
+          <h2 class="page-title">When Repairs Are Needed, What Matters?</h2>
+          <p class="page-subtitle">If your classic needed a repair, which parts would you prefer?</p>
+        </div>
+        <div class="options-grid" data-question="parts">
+          <div class="option-card" data-value="oem">
+            <div class="option-content">
+              <div class="option-radio"></div>
+              <div class="option-text">
+                <div class="option-label">Original OEM Parts</div>
+                <div class="option-desc">Authentic manufacturer parts, maintain originality</div>
+              </div>
+              
+            </div>
+          </div>
+          <div class="option-card" data-value="oem-replica">
+            <div class="option-content">
+              <div class="option-radio"></div>
+              <div class="option-text">
+                <div class="option-label">Quality OEM Replica Parts</div>
+                <div class="option-desc">Same specs, trusted aftermarket suppliers</div>
+              </div>
+              
+            </div>
+          </div>
+          <div class="option-card" data-value="budget">
+            <div class="option-content">
+              <div class="option-radio"></div>
+              <div class="option-text">
+                <div class="option-label">Budget-Friendly Options</div>
+                <div class="option-desc">Get it running without breaking the bank</div>
+              </div>
+              
+            </div>
+          </div>
+          <div class="option-card" data-value="depends">
+            <div class="option-content">
+              <div class="option-radio"></div>
+              <div class="option-text">
+                <div class="option-label">Depends on the Repair</div>
+                <div class="option-desc">OEM for critical items, flexible for others</div>
+              </div>
+              
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 5: Mechanical Aptitude -->
+      <div class="quiz-page" id="page-5">
+        <div class="page-header">
+          
+          <h2 class="page-title">How Hands-On Are You?</h2>
+          <p class="page-subtitle">Rate your mechanical ability—no judgment, just helping us personalize!</p>
+        </div>
+        <div class="scale-container" data-question="aptitude">
+          <div class="scale-header">
+            <span>Beginner</span>
+            <span>Expert</span>
+          </div>
+          <div class="scale-options">
+            <div class="scale-option" data-value="1">1</div>
+            <div class="scale-option" data-value="2">2</div>
+            <div class="scale-option" data-value="3">3</div>
+            <div class="scale-option" data-value="4">4</div>
+            <div class="scale-option" data-value="5">5</div>
+          </div>
+          <div class="scale-description">
+            <p id="scaleDesc">Select your skill level</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 6: Mechanic Relationship -->
+      <div class="quiz-page" id="page-6">
+        <div class="page-header">
+          
+          <h2 class="page-title">Do You Have a Trusted Mechanic?</h2>
+          <p class="page-subtitle">For when the job needs a professional touch.</p>
+        </div>
+        <div class="options-grid" data-question="mechanic">
+          <div class="option-card" data-value="yes">
+            <div class="option-content">
+              <div class="option-radio"></div>
+              <div class="option-text">
+                <div class="option-label">Yes, for complex jobs</div>
+                <div class="option-desc">Got a shop I trust for the big stuff</div>
+              </div>
+              
+            </div>
+          </div>
+          <div class="option-card" data-value="no-solo">
+            <div class="option-content">
+              <div class="option-radio"></div>
+              <div class="option-text">
+                <div class="option-label">No, I handle most things solo</div>
+                <div class="option-desc">DIY is my middle name</div>
+              </div>
+              
+            </div>
+          </div>
+          <div class="option-card" data-value="sometimes">
+            <div class="option-content">
+              <div class="option-radio"></div>
+              <div class="option-text">
+                <div class="option-label">Sometimes, depends on the issue</div>
+                <div class="option-desc">Mix of DIY and professional help</div>
+              </div>
+              
+            </div>
+          </div>
+          <div class="option-card" data-value="looking">
+            <div class="option-content">
+              <div class="option-radio"></div>
+              <div class="option-text">
+                <div class="option-label">I'm still looking for one</div>
+                <div class="option-desc">Need help finding a classic car specialist</div>
+              </div>
+              
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 7: Car Usage -->
+      <div class="quiz-page" id="page-7">
+        <div class="page-header">
+          
+          <h2 class="page-title">How Will You Enjoy Your Classic?</h2>
+          <p class="page-subtitle">Everyone has their own style—no wrong answers here.</p>
+        </div>
+        <div class="options-grid" data-question="usage">
+          <div class="option-card" data-value="garage-queen">
+            <div class="option-content">
+              <div class="option-radio"></div>
+              <div class="option-text">
+                <div class="option-label">Garage Queen</div>
+                <div class="option-desc">Rarely driven—it's a work of art to be preserved</div>
+              </div>
+              
+            </div>
+          </div>
+          <div class="option-card" data-value="car-shows">
+            <div class="option-content">
+              <div class="option-radio"></div>
+              <div class="option-text">
+                <div class="option-label">Car Shows & Events</div>
+                <div class="option-desc">Trailered or driven to shows, Cruise-ins, and meets</div>
+              </div>
+              
+            </div>
+          </div>
+          <div class="option-card" data-value="special-occasions">
+            <div class="option-content">
+              <div class="option-radio"></div>
+              <div class="option-text">
+                <div class="option-label">Special Occasions</div>
+                <div class="option-desc">Anniversaries, nice weather Sundays, the occasional joy ride</div>
+              </div>
+              
+            </div>
+          </div>
+          <div class="option-card" data-value="weekend-cruiser">
+            <div class="option-content">
+              <div class="option-radio"></div>
+              <div class="option-text">
+                <div class="option-label">Weekend Cruiser</div>
+                <div class="option-desc">Regular weekend drives, road trips, and backroad adventures</div>
+              </div>
+              
+            </div>
+          </div>
+          <div class="option-card" data-value="regular-driver">
+            <div class="option-content">
+              <div class="option-radio"></div>
+              <div class="option-text">
+                <div class="option-label">Regular Driver</div>
+                <div class="option-desc">Daily or near-daily—it's meant to be driven!</div>
+              </div>
+              
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Results Page -->
+      <div class="quiz-page results-page" id="page-results">
+        <div class="results-badge">Your Personalized Results</div>
+        <h2 class="results-title" id="resultsTitle">Calculating Your Profile...</h2>
+        <p class="results-profile" id="resultsProfile"></p>
+        <p class="results-description" id="resultsDescription"></p>
+        
+        <div class="benefits-grid" id="benefitsGrid"></div>
+        
+        <!-- The Big Question / Value Proposition -->
+        <div class="value-prop-section">
+          <div class="value-prop-card">
+            <div class="value-prop-question">
+              "Would you insure a car you've never inspected?"
+            </div>
+            <p class="value-prop-answer">Neither would we. That's why every AutoCerts warranty starts with a certified inspection. We look first—so you can drive with confidence, and we can offer you better coverage at a better price.</p>
+          </div>
+        </div>
+
+        <!-- Program Summary -->
+        <div class="program-summary">
+          <h3 class="summary-title">The AutoCerts Difference</h3>
+          <div class="summary-points">
+            <div class="summary-point">
+              
+              <span>ASE-Certified Virtual Inspection</span>
+            </div>
+            <div class="summary-point">
+              
+              <span>True Bumper-to-Bumper Coverage</span>
+            </div>
+            <div class="summary-point">
+              
+              <span>24/7 Roadside Assistance & Rental</span>
+            </div>
+            <div class="summary-point">
+              
+              <span>Choose Your Own Mechanic</span>
+            </div>
+            <div class="summary-point">
+              
+              <span>Nationwide Protection</span>
+            </div>
+            <div class="summary-point">
+              
+              <span>Fully Transferable Warranty</span>
+            </div>
+          </div>
+        </div>
+        
+        <!-- CTA Section -->
+        <div class="cta-section">
+          <div class="offer-banner">
+            <div class="offer-badge">LIMITED OFFER</div>
+            <h3 class="offer-title">Free Inspection for the First 50 Respondents</h3>
+            <p class="offer-desc">Claim your complimentary ASE-certified inspection—a $149 value. We'll evaluate your classic (or the one you're considering), certify its condition, and present you with a personalized coverage offer. No obligation.</p>
+          </div>
+          
+          <a href="https://autocerts.com/classic" class="cta-btn" id="claimBtn">
+            Claim My Free Inspection →
+          </a>
+          <p class="cta-subtext">
+            <span class="spots-remaining">Only <strong id="spotsLeft">47</strong> spots remaining</span>
+          </p>
+          <p class="cta-guarantee">No credit card required • No obligation • $149 value free</p>
+        </div>
+      </div>
+    </main>
+
+    <div class="continue-wrapper" id="continueWrapper">
+      <button class="continue-btn" id="continueBtn" onclick="nextPage()">Continue</button>
+    </div>
+  </div>
+
+  <script>
+    // Quiz State
+    const state = {
+      currentPage: '1',
+      answers: {},
+      totalPages: 7,
+      pageSequence: ['1', '2', '3', '4', '5', '6', '7'] // Will be modified based on answers
+    };
+
+    const scaleDescriptions = {
+      1: "I'm learning! Basic oil changes might be my limit.",
+      2: "I can handle simple maintenance with a tutorial.",
+      3: "Comfortable with most maintenance and minor repairs.",
+      4: "I rebuild carbs and do engine work confidently.",
+      5: "Full engine rebuilds? No problem. I live in my garage."
+    };
+    
+    // Initialize progress on page load
+    document.addEventListener('DOMContentLoaded', function() {
+      updateProgress();
+    });
+
+    // Initialize
+    document.querySelectorAll('.option-card').forEach(card => {
+      card.addEventListener('click', function() {
+        const grid = this.closest('.options-grid');
+        if (grid) {
+          grid.querySelectorAll('.option-card').forEach(c => c.classList.remove('selected'));
+          this.classList.add('selected');
+          state.answers[grid.dataset.question] = this.dataset.value;
+          
+          // Handle "Other" text input visibility
+          if (this.dataset.value === 'other' && document.getElementById('otherInput')) {
+            document.getElementById('otherInput').classList.add('visible');
+          } else if (document.getElementById('otherInput')) {
+            document.getElementById('otherInput').classList.remove('visible');
+          }
+          
+          checkPageComplete();
+        }
+      });
+    });
+
+    // Scale options
+    document.querySelectorAll('.scale-option').forEach(option => {
+      option.addEventListener('click', function() {
+        const container = this.closest('.scale-container');
+        container.querySelectorAll('.scale-option').forEach(o => o.classList.remove('selected'));
+        this.classList.add('selected');
+        state.answers[container.dataset.question] = this.dataset.value;
+        document.getElementById('scaleDesc').textContent = scaleDescriptions[this.dataset.value];
+        checkPageComplete();
+      });
+    });
+
+    // Yes/No buttons
+    document.querySelectorAll('.yes-no-btn').forEach(btn => {
+      btn.addEventListener('click', function() {
+        const question = this.closest('.yes-no-question');
+        const questionKey = question.dataset.question;
+        const value = this.dataset.value;
+        
+        // Remove selected from siblings
+        question.querySelectorAll('.yes-no-btn').forEach(b => {
+          b.classList.remove('selected', 'selected-no');
+        });
+        
+        // Add selected class
+        if (value === 'no' || value === 'nice') {
+          this.classList.add('selected-no');
+        } else {
+          this.classList.add('selected');
+        }
+        
+        question.classList.add('answered');
+        state.answers[questionKey] = value;
+        checkPageComplete();
+        
+        // Auto-scroll to next unanswered question or continue button
+        const allQuestions = document.querySelectorAll('#page-3b .yes-no-question');
+        const questionsArray = Array.from(allQuestions);
+        const currentIndex = questionsArray.indexOf(question);
+        
+        setTimeout(() => {
+          // Find next unanswered question
+          let nextUnanswered = null;
+          for (let i = currentIndex + 1; i < questionsArray.length; i++) {
+            if (!questionsArray[i].classList.contains('answered')) {
+              nextUnanswered = questionsArray[i];
+              break;
+            }
+          }
+          
+          if (nextUnanswered) {
+            nextUnanswered.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          } else {
+            // All answered, scroll to continue button
+            document.getElementById('continueBtn').scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+        }, 150);
+      });
+    });
+    
+    function checkPageComplete() {
+      // Check if current page has all required questions answered
+      const currentPageEl = document.querySelector('.quiz-page.active');
+      if (!currentPageEl) return;
+      
+      const questions = currentPageEl.querySelectorAll('[data-question]');
+      let allAnswered = true;
+      
+      questions.forEach(q => {
+        if (!state.answers[q.dataset.question]) {
+          allAnswered = false;
+        }
+      });
+      
+      if (allAnswered && questions.length > 0) {
+        enableContinue();
+      } else {
+        document.getElementById('continueBtn').classList.remove('enabled');
+      }
+    }
+
+    function getNextPage(currentPage) {
+      // Handle conditional flow after page 1
+      if (currentPage === '1') {
+        const ownership = state.answers.ownership;
+        if (ownership === 'shopping') {
+          return '1b-buying';
+        } else if (ownership === 'selling') {
+          return '1b-selling';
+        } else {
+          return '2';
+        }
+      }
+      
+      // After conditional pages, go to page 2
+      if (currentPage === '1b-buying' || currentPage === '1b-selling') {
+        return '2';
+      }
+      
+      // After page 3, go to coverage preferences
+      if (currentPage === '3') {
+        return '3b';
+      }
+      
+      // After 3b, go to page 4
+      if (currentPage === '3b') {
+        return '4';
+      }
+      
+      // Standard flow for other pages
+      const standardPages = ['2', '3', '4', '5', '6', '7'];
+      const currentIndex = standardPages.indexOf(currentPage);
+      if (currentIndex >= 0 && currentIndex < standardPages.length - 1) {
+        return standardPages[currentIndex + 1];
+      }
+      
+      return 'results';
+    }
+    
+    function getPrevPage(currentPage) {
+      // Going back from conditional pages
+      if (currentPage === '1b-buying' || currentPage === '1b-selling') {
+        return '1';
+      }
+      
+      // Going back from page 2
+      if (currentPage === '2') {
+        const ownership = state.answers.ownership;
+        if (ownership === 'shopping') {
+          return '1b-buying';
+        } else if (ownership === 'selling') {
+          return '1b-selling';
+        } else {
+          return '1';
+        }
+      }
+      
+      // Going back from 3b
+      if (currentPage === '3b') {
+        return '3';
+      }
+      
+      // Going back from page 4
+      if (currentPage === '4') {
+        return '3b';
+      }
+      
+      // Standard flow
+      const standardPages = ['1', '2', '3', '5', '6', '7'];
+      const currentIndex = standardPages.indexOf(currentPage);
+      if (currentIndex > 0) {
+        return standardPages[currentIndex - 1];
+      }
+      
+      return '1';
+    }
+    
+    function getCurrentStepNumber(page) {
+      const ownership = state.answers.ownership;
+      const hasBuySellStep = (ownership === 'shopping' || ownership === 'selling');
+      
+      // Calculate which step we're on for the progress bar
+      if (page === '1') return 1;
+      if (page === '1b-buying' || page === '1b-selling') return 2;
+      
+      // Adjust based on whether buy/sell step exists
+      const baseOffset = hasBuySellStep ? 1 : 0;
+      
+      if (page === '2') return 2 + baseOffset;
+      if (page === '3') return 3 + baseOffset;
+      if (page === '3b') return 4 + baseOffset;
+      if (page === '4') return 5 + baseOffset;
+      if (page === '5') return 6 + baseOffset;
+      if (page === '6') return 7 + baseOffset;
+      if (page === '7') return 8 + baseOffset;
+      return 1;
+    }
+    
+    function getTotalSteps() {
+      const ownership = state.answers.ownership;
+      // Base is 8 steps (including 3b), +1 if buying or selling
+      if (ownership === 'shopping' || ownership === 'selling') {
+        return 9;
+      }
+      return 8;
+    }
+
+    function nextPage() {
+      const current = state.currentPage;
+      document.getElementById(`page-${current}`).classList.remove('active');
+      
+      const nextPageId = getNextPage(current);
+      
+      if (nextPageId === 'results') {
+        showResults();
+        return;
+      }
+      
+      state.currentPage = nextPageId;
+      document.getElementById(`page-${nextPageId}`).classList.add('active');
+      
+      document.getElementById('continueBtn').classList.remove('enabled');
+      updateProgress();
+      
+      // Check if already answered
+      checkPageComplete();
+    }
+
+    function goBack() {
+      if (state.currentPage === '1') return;
+      
+      document.getElementById(`page-${state.currentPage}`).classList.remove('active');
+      state.currentPage = getPrevPage(state.currentPage);
+      document.getElementById(`page-${state.currentPage}`).classList.add('active');
+      updateProgress();
+      checkPageComplete();
+    }
+
+    function updateProgress() {
+      const currentStep = getCurrentStepNumber(state.currentPage);
+      const totalSteps = getTotalSteps();
+      const progress = (currentStep / totalSteps) * 100;
+      document.getElementById('progressFill').style.width = `${progress}%`;
+      document.getElementById('progressText').textContent = `Step ${currentStep} of ${totalSteps}`;
+      
+      const backBtn = document.getElementById('backBtn');
+      if (state.currentPage !== '1') {
+        backBtn.classList.add('visible');
+      } else {
+        backBtn.classList.remove('visible');
+      }
+    }
+
+    function enableContinue() {
+      document.getElementById('continueBtn').classList.add('enabled');
+    }
+
+    function showResults() {
+      document.getElementById('continueWrapper').style.display = 'none';
+      document.getElementById('header').style.display = 'none';
+      document.getElementById('page-results').classList.add('active');
+      
+      generateResults();
+    }
+
+    function generateResults() {
+      const { ownership, era, reliability, parts, aptitude, mechanic, usage, buyTimeline, prePurchaseInspection, sellTimeline, sellerInspection, chooseMechanic, nationwideCoverage, roadsideAssistance, rideHome, virtualMechanic } = state.answers;
+      
+      // Generate profile title
+      const eraNames = {
+        'pre-1950': 'Pre-War Vintage',
+        '1950s-1960s': 'Golden Age',
+        '1970s-1980s': 'Exotic Era',
+        '1990s-2000s': 'Modern Classic'
+      };
+      
+      const ownershipTypes = {
+        'own': 'Enthusiast Owner',
+        'shopping': 'Discerning Buyer',
+        'selling': 'Smart Seller',
+        'restoring': 'Master Restorer'
+      };
+      
+      const usageTypes = {
+        'garage-queen': 'Garage Queen',
+        'car-shows': 'Show Car Enthusiast',
+        'special-occasions': 'Special Occasion Driver',
+        'weekend-cruiser': 'Weekend Cruiser',
+        'regular-driver': 'Road Warrior'
+      };
+      
+      const aptitudeLevel = parseInt(aptitude) || 3;
+      const isHandsOn = aptitudeLevel >= 4;
+      const needsHelp = aptitudeLevel <= 2;
+      
+      // Build profile
+      const profileTitle = `${eraNames[era] || 'Classic'} ${ownershipTypes[ownership] || 'Enthusiast'}`;
+      const profileSubtitle = usageTypes[usage] || 'Enthusiast';
+      
+      document.getElementById('resultsTitle').textContent = `You're a ${profileTitle}`;
+      document.getElementById('resultsProfile').textContent = profileSubtitle;
+      
+      // Generate description
+      let description = '';
+      
+      if (ownership === 'shopping') {
+        const timelineText = buyTimeline === 'immediately' ? "You're ready to buy now" : 
+                            buyTimeline === '1-3months' ? "With a purchase coming in the next few months" :
+                            buyTimeline === '3-6months' ? "As you research your future purchase" :
+                            "As you dream about your future classic";
+        
+        description = `${timelineText}, finding the right ${eraNames[era]?.toLowerCase() || 'classic'} car is exciting—but risky without proper verification. `;
+        
+        if (prePurchaseInspection === 'definitely' || prePurchaseInspection === 'probably') {
+          description += `You already know the value of a pre-purchase inspection. AutoCerts makes it easy—our ASE-certified mechanics conduct virtual inspections to verify the car matches the advertisement and uncover any hidden issues before you commit. `;
+        } else if (prePurchaseInspection === 'unsure') {
+          description += `Many buyers don't realize how often classic car listings hide problems. AutoCerts' pre-purchase inspection verifies the car matches the advertisement and catches issues that could cost thousands down the road. `;
+        } else {
+          description += `Even experienced eyes can miss hidden problems. AutoCerts' inspection gives you professional verification to complement your own expertise. `;
+        }
+        
+        if (reliability === 'critical' || reliability === 'important') {
+          description += `Since reliability matters to you, starting with a certified inspection means fewer surprises after the purchase.`;
+        }
+      } else if (ownership === 'selling') {
+        const timelineText = sellTimeline === 'immediately' ? "With your car on the market now" : 
+                            sellTimeline === '1-3months' ? "As you prepare to list in the coming months" :
+                            sellTimeline === '3-6months' ? "With time to prepare your listing" :
+                            "As you consider selling";
+        
+        description = `${timelineText}, a certified ${eraNames[era]?.toLowerCase() || 'classic'} stands out from the crowd. `;
+        
+        if (sellerInspection === 'definitely' || sellerInspection === 'interested') {
+          description += `Smart move considering certification—buyers pay more for verified condition, and your sale closes faster when there's nothing to question. AutoCerts certification tells serious buyers this isn't just another listing—it's been professionally inspected and comes with transferable warranty options. `;
+        } else if (sellerInspection === 'worried') {
+          description += `If you're concerned about what an inspection might reveal, that's actually the best reason to get one. Address issues before listing, price accurately, and avoid deal-killing surprises during buyer negotiations. `;
+        } else {
+          description += `Even when a car speaks for itself, certification removes buyer hesitation. AutoCerts documentation proves what you already know—and a transferable warranty makes your listing irresistible. `;
+        }
+      } else if (ownership === 'restoring') {
+        description = `Building or restoring a ${eraNames[era]?.toLowerCase() || 'classic'} takes dedication. `;
+        if (parts === 'oem' || parts === 'oem-replica') {
+          description += `With your preference for quality parts, you'll appreciate that AutoCerts coverage works with OEM and quality aftermarket components. `;
+        }
+        description += `Once your restoration is complete, get it certified and protected—you've put in the work, now safeguard your investment.`;
+      } else {
+        // Owner
+        if (usage === 'regular-driver' || usage === 'weekend-cruiser') {
+          description = `You drive your ${eraNames[era]?.toLowerCase() || 'classic'} the way it was meant to be driven—on the open road. `;
+          description += `AutoCerts' bumper-to-bumper warranty means unexpected breakdowns won't leave you stranded or broke. We've got roadside assistance, rental coverage, and a network of trusted shops.`;
+        } else if (usage === 'special-occasions') {
+          description = `Your ${eraNames[era]?.toLowerCase() || 'classic'} comes out for the moments that matter—perfect weather, special celebrations, those spontaneous joy rides. `;
+          description += `Even occasional drivers deserve peace of mind. AutoCerts ensures that when you do turn the key, you're covered for whatever the road brings.`;
+        } else if (usage === 'car-shows') {
+          description = `You take pride in showing off your ${eraNames[era]?.toLowerCase() || 'classic'} at events and meets. `;
+          description += `AutoCerts certification adds credibility at shows, while our coverage protects you on the drive there and back—because the journey is part of the experience.`;
+        } else if (usage === 'garage-queen') {
+          description = `Your ${eraNames[era]?.toLowerCase() || 'classic'} is a masterpiece—preserved, protected, and admired. `;
+          description += `Even garage queens benefit from AutoCerts certification and valuation reports. Document your vehicle's condition for insurance, maintain provenance, and add value with a transferable warranty when you're ready to sell.`;
+        } else {
+          description = `Your ${eraNames[era]?.toLowerCase() || 'classic'} is more than transportation—it's a passion. `;
+          description += `AutoCerts understands enthusiasts. Our coverage is designed for people who truly appreciate their classics, whether driven daily or saved for special moments.`;
+        }
+      }
+      
+      document.getElementById('resultsDescription').textContent = description;
+      
+      // Generate benefits
+      const benefits = [];
+      
+      // Always include core benefit
+      benefits.push({
+        icon: '🛡️',
+        title: 'Bumper-to-Bumper Protection',
+        desc: 'Engine, transmission, electrical, A/C, and more—true comprehensive coverage.'
+      });
+      
+      // Based on reliability preference
+      if (reliability === 'critical' || reliability === 'important') {
+        benefits.push({
+          icon: '✅',
+          title: 'ASE-Certified Inspection',
+          desc: 'Virtual inspection by certified mechanics identifies any issues before certification.'
+        });
+      }
+      
+      if (reliability === 'critical') {
+        benefits.push({
+          icon: '🎯',
+          title: 'Peace of Mind Guarantee',
+          desc: 'Know your classic is mechanically sound—inspected and warrantied for confidence.'
+        });
+      }
+      
+      // Based on mechanic situation
+      if (mechanic === 'looking' || mechanic === 'no-solo') {
+        benefits.push({
+          icon: '👨‍🔧',
+          title: 'Car Coach Concierge',
+          desc: 'Our team coordinates repairs with trusted shops—or yours if you prefer.'
+        });
+      }
+      
+      // Based on coverage preferences (yes/no questions)
+      if (chooseMechanic === 'yes') {
+        benefits.push({
+          icon: '👨‍🔧',
+          title: 'Choose Your Own Mechanic',
+          desc: 'Use your trusted shop or one of our network partners—your call.'
+        });
+      }
+      
+      if (nationwideCoverage === 'yes') {
+        benefits.push({
+          icon: '🗺️',
+          title: 'Nationwide Coverage',
+          desc: 'Break down anywhere in the country, we\'ve got you covered.'
+        });
+      }
+      
+      if (roadsideAssistance === 'essential') {
+        benefits.push({
+          icon: '🆘',
+          title: '24/7 Roadside Assistance',
+          desc: 'Towing, flat tires, dead battery, lockout, out of gas—one call away.'
+        });
+      }
+      
+      if (rideHome === 'yes') {
+        benefits.push({
+          icon: '🚕',
+          title: 'Ride Home Included',
+          desc: 'Rideshare or rental car covered while your classic is being repaired.'
+        });
+      }
+      
+      if (virtualMechanic === 'yes') {
+        benefits.push({
+          icon: '📱',
+          title: 'Virtual Car Coach On Call',
+          desc: 'Diagnose issues by phone with an ASE mechanic—avoid unnecessary repairs.'
+        });
+      }
+
+      // Based on usage
+      if (usage === 'regular-driver' || usage === 'weekend-cruiser' || usage === 'special-occasions') {
+        benefits.push({
+          icon: '🚗',
+          title: 'Roadside & Rental Coverage',
+          desc: 'Towing, rideshare, and rental car included. Keep moving, no matter what.'
+        });
+      }
+      
+      if (usage === 'car-shows') {
+        benefits.push({
+          icon: '🏆',
+          title: 'Show-Ready Certification',
+          desc: 'Documentation that proves your classic\'s condition and adds credibility at events.'
+        });
+      }
+      
+      if (usage === 'garage-queen') {
+        benefits.push({
+          icon: '📋',
+          title: 'Valuation & Documentation',
+          desc: 'Professional reports for insurance, provenance, and future resale value.'
+        });
+      }
+      
+      // Based on ownership - buyer specific
+      if (ownership === 'shopping') {
+        benefits.push({
+          icon: '🔍',
+          title: 'Pre-Purchase Inspection',
+          desc: 'Verify the car matches the ad. Our mechanics catch issues sellers might not disclose.'
+        });
+        
+        if (buyTimeline === 'immediately' || buyTimeline === '1-3months') {
+          benefits.push({
+            icon: '⚡',
+            title: 'Fast Turnaround',
+            desc: 'Virtual inspections scheduled quickly—don\'t lose your dream car waiting.'
+          });
+        }
+      }
+      
+      // Based on ownership - seller specific
+      if (ownership === 'selling') {
+        benefits.push({
+          icon: '📈',
+          title: 'Increase Your Sale Price',
+          desc: 'Certified cars command higher prices and attract serious buyers.'
+        });
+        benefits.push({
+          icon: '🔄',
+          title: 'Transferable Warranty',
+          desc: 'Offer buyers warranty coverage—a major selling point over other listings.'
+        });
+      }
+      
+      // Based on parts preference
+      if (parts === 'oem' || parts === 'oem-replica') {
+        benefits.push({
+          icon: '⚙️',
+          title: 'Quality Parts Policy',
+          desc: 'We support OEM and quality replica parts to maintain your classic\'s integrity.'
+        });
+      }
+      
+      // Always end with pricing
+      benefits.push({
+        icon: '💰',
+        title: 'Fixed, Transparent Pricing',
+        desc: 'From $99.99/mo. Price locked for life of coverage. Full refund in first 30 days.'
+      });
+      
+      // Render benefits - show top 6 most relevant
+      const grid = document.getElementById('benefitsGrid');
+      grid.innerHTML = benefits.slice(0, 6).map(b => `
+        <div class="benefit-card">
+          
+          <div class="benefit-text">
+            <h4>${b.title}</h4>
+            <p>${b.desc}</p>
+          </div>
+        </div>
+      `).join('');
+      
+      // Randomize spots remaining (37-49) for social proof
+      const spotsLeft = Math.floor(Math.random() * 13) + 37;
+      document.getElementById('spotsLeft').textContent = spotsLeft;
+    }
+    
+    function submitRegistration() {
+      const firstName = document.getElementById('firstName');
+      const lastName = document.getElementById('lastName');
+      const email = document.getElementById('email');
+      const phone = document.getElementById('phone');
+      const carYear = document.getElementById('carYear');
+      const carMake = document.getElementById('carMake');
+      const carModel = document.getElementById('carModel');
+      
+      const fields = [firstName, lastName, email, phone, carYear, carMake, carModel];
+      let isValid = true;
+      
+      // Simple validation
+      fields.forEach(field => {
+        field.classList.remove('error');
+        if (!field.value.trim()) {
+          field.classList.add('error');
+          isValid = false;
+        }
+      });
+      
+      // Email validation
+      if (email.value && !email.value.includes('@')) {
+        email.classList.add('error');
+        isValid = false;
+      }
+      
+      if (!isValid) {
+        return;
+      }
+      
+      // Collect form data with quiz answers
+      const formData = {
+        firstName: firstName.value,
+        lastName: lastName.value,
+        email: email.value,
+        phone: phone.value,
+        vehicle: {
+          year: carYear.value,
+          make: carMake.value,
+          model: carModel.value
+        },
+        quizAnswers: state.answers
+      };
+      
+      console.log('Registration submitted:', formData);
+      
+      // In production, you would send this to your backend:
+      // fetch('https://autocerts.com/api/quiz-registration', {
+      //   method: 'POST',
+      //   headers: { 'Content-Type': 'application/json' },
+      //   body: JSON.stringify(formData)
+      // });
+      
+      // Show success message
+      document.getElementById('registrationForm').style.display = 'none';
+      document.getElementById('registrationSuccess').style.display = 'block';
+    }
+  </script>
+</body>
+</html>
